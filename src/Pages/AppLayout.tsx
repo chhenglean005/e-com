@@ -14,6 +14,7 @@ function AppLayout() {
         <Outlet/>
       </main >
       <Footer/>
+      <CartSideBar/>
     </>
   )
 }

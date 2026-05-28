@@ -1,14 +1,12 @@
 import { ArrowUpRightIcon, BikeIcon, ChevronDownIcon, LogOutIcon, MapPinIcon, MenuIcon, Package2Icon, SearchIcon, ShieldIcon, ShoppingCartIcon, UserIcon, XIcon, } from "lucide-react";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useCart } from "../Context/CartContext";
 
 
 function Navbar() {
   const user: any = {name:'Chhenglean' ,email:'chhenglean@gmail.com',isAdmin:true}
-  const { cartCount, setIsCartCountOpen } = {
-    cartCount: 3,
-    setIsCartCountOpen: (_data: any) => { }
-  };
+  const { cartCount, setIsCartOpen } = useCart()
   const [searchQuery, setSearchQuery] = useState("");
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const navigate = useNavigate();
@@ -100,7 +98,7 @@ function Navbar() {
             {/* Cart */}
 
             <button
-              onClick={()=>setIsCartCountOpen(true)}
+              onClick={()=>setIsCartOpen(true)}
               className="relative p-2 rounded-full hover:bg-gray-100 transition"
             >
 

@@ -1,13 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import type { Product } from "../Types"
 import { Plus, Star } from "lucide-react";
+import { useCart } from "../Context/CartContext";
 
 interface Props {
     product: Product;
 }
 const ProductCard = ({ product }: Props) => {
     const currency = import.meta.env.VITE_CURRENCY_SYMBOL || "$";
-    const { addToCard } = { addToCard: (_data: any) => { } }
+    const { addTocart } = useCart()
     const navigate = useNavigate()
 
     return (
@@ -111,7 +112,7 @@ const ProductCard = ({ product }: Props) => {
                     <button
                         onClick={(e) => {
                             e.stopPropagation();
-                            addToCard(product)
+                            addTocart(product)
                         }}
                         className="
                                     flex items-center gap-2
